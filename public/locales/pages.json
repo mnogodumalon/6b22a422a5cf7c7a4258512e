@@ -1,16 +1,29 @@
 {
   "pages": {
     "en": {
+      "Darf die Botschaft öffentlich angezeigt werden?": "May the message be displayed publicly?",
+      "Datum": "Date",
+      "Die Grußbotschaft wird mit dem heutigen Datum gespeichert.": "The greeting message will be saved with today's date.",
+      "Eine neue Grußbotschaft aufnehmen und festlegen, ob sie öffentlich erscheint.": "Record a new greeting message and set whether it appears publicly.",
       "Erste Botschaft erfassen": "Add first message",
+      "Grußbotschaft erfassen": "Record greeting message",
       "Intern": "Internal",
       "Keine Treffer für diese Auswahl.": "No results for this selection.",
+      "Nachricht": "Message",
+      "Name der Person": "Person's name",
       "Name oder Nachricht suchen": "Search name or message",
       "Neue Botschaft": "New message",
       "Neueste Grüße von {0} — {1} davon öffentlich sichtbar.": "Latest greetings from {0} — {1} of them publicly visible.",
       "Nicht öffentlich": "Not public",
       "Noch keine Grußbotschaften vorhanden.": "No greeting messages available yet.",
       "Noch keine Grußbotschaften — schreib die erste.": "No greeting messages yet — write the first one.",
+      "Prüfen": "Review",
+      "Schreibe den Text der Grußbotschaft.": "Write the text of the greeting message.",
+      "Sichtbarkeit": "Visibility",
+      "Text der Botschaft": "Message text",
       "Unbekannt": "Unknown",
+      "Von wem stammt die Grußbotschaft?": "Who is the greeting message from?",
+      "Zum Dashboard": "To dashboard",
       "Öffentlich": "Public"
     }
   },
