@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Du bekommst eine kleine Anwendung für Grußbotschaften. Jede Botschaft hat Vorname, Nachname, Nachricht und Datum. Mit einem Haken legst du fest, ob die Botschaft öffentlich angezeigt werden darf. Dein Wunsch „Hello world“ ist sehr knapp, deshalb bleibt es bei dieser einfachen Sammlung.",
+    "outside_users": [],
+    "roles": [
+      "Team mit Login"
+    ],
+    "main_tasks": [
+      "Grußbotschaften erfassen",
+      "Grußbotschaften ansehen und durchsuchen",
+      "Festlegen, welche Botschaften öffentlich sind"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Team mit Login",
+        "role": "standard",
+        "apps": [
+          "grussbotschaften"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [
+    {
+      "slug": "grussbotschaft-erfassen",
+      "label": {
+        "de": "Grußbotschaft erfassen",
+        "en": "Add greeting message"
+      },
+      "description": "Eine neue Grußbotschaft mit Name, Nachricht und Datum aufnehmen und festlegen, ob sie öffentlich angezeigt wird.",
+      "priority": "nice",
+      "writes": [
+        {
+          "entity": "grussbotschaften",
+          "op": "create",
+          "when": "always",
+          "fields": {
+            "vorname": "user",
+            "nachname": "user",
+            "nachricht": "user",
+            "datum": "derived:today",
+            "oeffentlich": "user"
+          },
+          "multiple": false,
+          "needs": {}
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `grussbotschaft-erfassen` — Grußbotschaft erfassen\nEine neue Grußbotschaft mit Name, Nachricht und Datum aufnehmen und festlegen, ob sie öffentlich angezeigt wird.\n\n## Your hook — import it, never rebuild what it owns\n`import { useGrussbotschaftErfassenFlow } from '@/lib/journey/flows/GrussbotschaftErfassen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Vorname und Nachname eintragen\n2. Nachricht schreiben\n3. Festlegen, ob die Botschaft öffentlich angezeigt werden darf\n4. Speichern\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- creates `grussbotschaften`:\n    - `vorname`: the user enters it (bind it through the layer: form.field/…)\n    - `nachname`: the user enters it (bind it through the layer: form.field/…)\n    - `nachricht`: the user enters it (bind it through the layer: form.field/…)\n    - `datum`: derived: today() — set it in the plan step, never ask\n    - `oeffentlich`: the user enters it (bind it through the layer: form.field/…)\n\n## Success page\n- shows: `grussbotschaften.vorname`, `grussbotschaften.nachname`, `grussbotschaften.nachricht`\n"
+    }
+  ],
+  "public_pages": [],
+  "tools": [],
+  "covered_by_platform": [
+    {
+      "wish": "Grußbotschaften erfassen, ändern und löschen",
+      "feature": "record_form"
+    },
+    {
+      "wish": "Grußbotschaften ansehen und durchsuchen",
+      "feature": "list_page"
+    }
+  ],
+  "ownership": {
+    "grussbotschaften": {
+      "vorname": "intent:grussbotschaft-erfassen",
+      "nachname": "intent:grussbotschaft-erfassen",
+      "nachricht": "intent:grussbotschaft-erfassen",
+      "datum": "intent:grussbotschaft-erfassen",
+      "oeffentlich": "intent:grussbotschaft-erfassen"
+    }
+  },
+  "dashboard": {
+    "focus": [
+      "Neueste Grußbotschaften",
+      "Anzahl öffentlicher Grußbotschaften"
+    ],
+    "hints": [
+      "Die Anwendung ist bewusst einfach gehalten"
+    ],
+    "writes": [],
+    "wishes": []
+  }
+}

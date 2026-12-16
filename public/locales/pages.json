@@ -1,0 +1,18 @@
+{
+  "pages": {
+    "en": {
+      "Erste Botschaft erfassen": "Add first message",
+      "Intern": "Internal",
+      "Keine Treffer für diese Auswahl.": "No results for this selection.",
+      "Name oder Nachricht suchen": "Search name or message",
+      "Neue Botschaft": "New message",
+      "Neueste Grüße von {0} — {1} davon öffentlich sichtbar.": "Latest greetings from {0} — {1} of them publicly visible.",
+      "Nicht öffentlich": "Not public",
+      "Noch keine Grußbotschaften vorhanden.": "No greeting messages available yet.",
+      "Noch keine Grußbotschaften — schreib die erste.": "No greeting messages yet — write the first one.",
+      "Unbekannt": "Unknown",
+      "Öffentlich": "Public"
+    }
+  },
+  "v": 1
+}

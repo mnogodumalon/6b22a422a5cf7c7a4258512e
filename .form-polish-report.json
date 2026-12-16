@@ -1,0 +1,12 @@
+{
+  "entities": {
+    "Grußbotschaften": {
+      "placeholders_set": 4,
+      "defaults_keys": [
+        "datum"
+      ],
+      "computed_keys": [],
+      "reason": "Keine Formeln, da die Grußbotschaften nur Text, ein Datum und einen Schalter enthalten und keine numerische Berechnung möglich ist."
+    }
+  }
+}
